@@ -1,0 +1,32 @@
+{{- $text := .Get "text" "Click here" -}}
+{{- $url := .Get "url" "#" -}}
+{{- $bg := .Get "bg_color" "#185FA5" -}}
+{{- $color := .Get "text_color" "#ffffff" -}}
+{{- $radius := .Get "border_radius" "4" -}}
+{{- $size := .Get "font_size" "16" -}}
+{{- $font := .Get "font_family" "Arial, Helvetica, sans-serif" -}}
+{{- $align := .Get "align" "center" -}}
+{{- $full := is (.Get "width" "auto") "full" -}}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+    <tr>
+        <td style="padding:{{e (.Get "outer_padding" "8px 24px")}};text-align:{{e $align}};" align="{{e $align}}">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" {{if $full}}width="100%" style="width:100%;"{{else}}style="margin:0 auto;" align="{{e $align}}"{{end}}>
+                <tr>
+                    <td style="border-radius:{{e $radius}}px;background-color:{{e $bg}};text-align:center;" align="center" bgcolor="{{e $bg}}">
+                        <!--[if mso]>
+                        <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{e $url}}" style="height:auto;v-text-anchor:middle;{{if $full}}width:100%;{{else}}width:auto;{{end}}" arcsize="{{.X.arcsize}}%" strokecolor="{{e $bg}}" fillcolor="{{e $bg}}">
+                        <w:anchorlock/>
+                        <center style="color:{{e $color}};font-family:{{e $font}};font-size:{{e $size}}px;font-weight:bold;">{{e $text}}</center>
+                        </v:roundrect>
+                        <![endif]-->
+                        <!--[if !mso]><!-->
+                        <a href="{{e $url}}" target="_blank" style="background-color:{{e $bg}};border-radius:{{e $radius}}px;color:{{e $color}};display:{{if $full}}block{{else}}inline-block{{end}};font-family:{{e $font}};font-size:{{e $size}}px;font-weight:bold;padding:{{e (.Get "padding" "14px 28px")}};text-align:center;text-decoration:none;{{if $full}}width:100%;box-sizing:border-box;{{end}}-webkit-text-size-adjust:none;mso-hide:all;">
+                            {{e $text}}
+                        </a>
+                        <!--<![endif]-->
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>

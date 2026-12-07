@@ -1,0 +1,37 @@
+{{- $headers := list (.Get "headers" nil) -}}
+{{- $striped := truthy (.Get "striped" true) -}}
+{{- $stripe := .Get "stripe_color" "#f8f9fa" -}}
+{{- $border := .Get "border_color" "#e8e8e8" -}}
+{{- $hbg := .Get "header_bg_color" "#378ADD" -}}
+{{- $hcolor := .Get "header_text_color" "#ffffff" -}}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+    <tr>
+        <td style="padding:12px 24px;">
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;border:1px solid {{e $border}};border-collapse:collapse;font-family:Arial,sans-serif;font-size:{{e (.Get "font_size" 13)}}px;">
+                {{- if $headers}}
+                    <thead>
+                        <tr>
+                            {{- range $headers}}
+                                <th style="background-color:{{e $hbg}};color:{{e $hcolor}};font-weight:bold;padding:10px 12px;text-align:left;border:1px solid {{e $border}};">
+                                    {{e .}}
+                                </th>
+                            {{- end}}
+                        </tr>
+                    </thead>
+                {{- end}}
+                <tbody>
+                    {{- range $i, $row := list (.Get "rows" nil)}}
+                        {{- $rowBg := "#ffffff"}}{{if and $striped (odd $i)}}{{$rowBg = $stripe}}{{end}}
+                        <tr>
+                            {{- range list $row}}
+                                <td style="background-color:{{e $rowBg}};padding:8px 12px;border:1px solid {{e $border}};color:#333333;">
+                                    {{e .}}
+                                </td>
+                            {{- end}}
+                        </tr>
+                    {{- end}}
+                </tbody>
+            </table>
+        </td>
+    </tr>
+</table>

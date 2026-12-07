@@ -1,0 +1,29 @@
+{{- $text := .Get "text" "" -}}
+{{- $author := .Get "author" "" -}}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+    <tr>
+        <td style="padding:16px 24px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+                <tr>
+                    <td style="font-size:28px;line-height:1;padding-bottom:12px;color:{{e (.Get "star_color" "#EF9F27")}};font-family:Arial,sans-serif;">
+                        {{.X.stars}}
+                    </td>
+                </tr>
+                {{- if truthy $text}}
+                    <tr>
+                        <td style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#555555;font-style:italic;padding-bottom:8px;">
+                            &ldquo;{{e $text}}&rdquo;
+                        </td>
+                    </tr>
+                {{- end}}
+                {{- if truthy $author}}
+                    <tr>
+                        <td style="font-family:Arial,sans-serif;font-size:13px;font-weight:bold;color:#333333;">
+                            &mdash; {{e $author}}
+                        </td>
+                    </tr>
+                {{- end}}
+            </table>
+        </td>
+    </tr>
+</table>

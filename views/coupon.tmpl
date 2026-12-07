@@ -1,0 +1,40 @@
+{{- $discount := .Get "discount_text" "" -}}
+{{- $expires := .Get "expires_text" "" -}}
+{{- $color := .Get "text_color" "#333333" -}}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+    <tr>
+        <td style="padding:12px 24px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;background-color:{{e (.Get "bg_color" "#fff3cd")}};border:2px {{e (.Get "border_style" "dashed")}} {{e (.Get "border_color" "#EF9F27")}};border-radius:8px;">
+                <tr>
+                    <td align="center" style="padding:24px 20px;">
+                        {{- if truthy $discount}}
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td style="font-family:Arial,sans-serif;font-size:18px;font-weight:bold;color:{{e $color}};padding-bottom:12px;text-align:center;">
+                                        {{e $discount}}
+                                    </td>
+                                </tr>
+                            </table>
+                        {{- end}}
+                        <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                                <td style="font-family:'Courier New',monospace;font-size:28px;font-weight:bold;color:{{e $color}};letter-spacing:4px;padding:8px 20px;text-align:center;">
+                                    {{e (.Get "code" "")}}
+                                </td>
+                            </tr>
+                        </table>
+                        {{- if truthy $expires}}
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td style="font-family:Arial,sans-serif;font-size:12px;color:#999999;padding-top:12px;text-align:center;">
+                                        {{e $expires}}
+                                    </td>
+                                </tr>
+                            </table>
+                        {{- end}}
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>

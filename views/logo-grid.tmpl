@@ -1,0 +1,39 @@
+{{- $pad := .Get "cell_padding" 16 -}}
+{{- $colWidth := .X.colWidth -}}
+{{- $imgWidth := .X.imgWidth -}}
+{{- $filter := "" }}{{if truthy (.Get "grayscale" true)}}{{$filter = "filter:grayscale(100%);"}}{{end -}}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+    <tr>
+        <td style="padding:12px 24px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+                {{- range .X.rows}}
+                    <tr>
+                        {{- range .Logos}}
+                            {{- $src := field . "src" "" -}}
+                            {{- $alt := field . "alt" "" -}}
+                            {{- $link := field . "link" "" -}}
+                            {{- if not (ismap .)}}{{$src = .}}{{$alt = ""}}{{$link = ""}}{{end}}
+                            <td width="{{$colWidth}}%" align="center" valign="middle" style="padding:{{e $pad}}px;">
+                                {{- if truthy $link}}
+                                    <a href="{{e $link}}" target="_blank" style="text-decoration:none;">
+                                {{- end}}
+                                <img
+                                    src="{{e $src}}"
+                                    alt="{{e $alt}}"
+                                    width="{{$imgWidth}}"
+                                    style="display:block;max-width:100%;height:auto;border:0;{{$filter}}"
+                                />
+                                {{- if truthy $link}}
+                                    </a>
+                                {{- end}}
+                            </td>
+                        {{- end}}
+                        {{- range .Fill}}
+                            <td width="{{$colWidth}}%" style="padding:{{e $pad}}px;">&nbsp;</td>
+                        {{- end}}
+                    </tr>
+                {{- end}}
+            </table>
+        </td>
+    </tr>
+</table>

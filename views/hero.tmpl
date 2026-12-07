@@ -1,0 +1,62 @@
+{{- $bg := .Get "bg_color" "#185FA5" -}}
+{{- $image := .Get "bg_image" "" -}}
+{{- $color := .Get "text_color" "#ffffff" -}}
+{{- $title := .Get "title" "" -}}
+{{- $subtitle := .Get "subtitle" "" -}}
+{{- $align := .Get "align" "center" -}}
+{{- $font := .Get "font_family" "Arial, Helvetica, sans-serif" -}}
+{{- $cta := .Get "cta_text" "" -}}
+{{- $ctaURL := .Get "cta_url" "#" -}}
+{{- $ctaBg := .Get "cta_bg_color" "#ffffff" -}}
+{{- $ctaColor := .Get "cta_text_color" "#185FA5" -}}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+    <tr>
+        <td style="background-color:{{e $bg}};{{if truthy $image}}background-image:url({{e $image}});background-size:cover;background-position:center center;background-repeat:no-repeat;{{end}}">
+            {{- if truthy $image}}
+                <!--[if gte mso 9]>
+                <v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;">
+                <v:fill type="tile" src="{{e $image}}" color="{{e $bg}}"/>
+                <v:textbox style="mso-fit-shape-to-text:true" inset="0,0,0,0">
+                <![endif]-->
+            {{- end}}
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+                <tr>
+                    <td style="padding:{{e (.Get "padding" "60px 24px")}};text-align:{{e $align}};" align="{{e $align}}">
+                        {{- if truthy $title}}
+                            <h1 style="margin:0 0 16px 0;font-family:{{e $font}};font-size:{{e (.Get "title_size" "36")}}px;line-height:1.2;font-weight:bold;color:{{e $color}};">
+                                {{e $title}}
+                            </h1>
+                        {{- end}}
+                        {{- if truthy $subtitle}}
+                            <p style="margin:0 0 24px 0;font-family:{{e $font}};font-size:{{e (.Get "subtitle_size" "18")}}px;line-height:1.5;color:{{e $color}};">
+                                {{e $subtitle}}
+                            </p>
+                        {{- end}}
+                        {{- if truthy $cta}}
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;" align="{{e $align}}">
+                                <tr>
+                                    <td>
+                                        <!--[if mso]>
+                                        <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{e $ctaURL}}" style="height:44px;v-text-anchor:middle;width:auto;" arcsize="10%" strokecolor="{{e $ctaBg}}" fillcolor="{{e $ctaBg}}">
+                                        <w:anchorlock/>
+                                        <center style="color:{{e $ctaColor}};font-family:{{e $font}};font-size:16px;font-weight:bold;">{{e $cta}}</center>
+                                        </v:roundrect>
+                                        <![endif]-->
+                                        <!--[if !mso]><!-->
+                                        <a href="{{e $ctaURL}}" target="_blank" style="background-color:{{e $ctaBg}};border-radius:{{e (.Get "cta_border_radius" "4")}}px;color:{{e $ctaColor}};display:inline-block;font-family:{{e $font}};font-size:16px;font-weight:bold;line-height:44px;padding:0 28px;text-align:center;text-decoration:none;-webkit-text-size-adjust:none;mso-hide:all;">
+                                            {{e $cta}}
+                                        </a>
+                                        <!--<![endif]-->
+                                    </td>
+                                </tr>
+                            </table>
+                        {{- end}}
+                    </td>
+                </tr>
+            </table>
+            {{- if truthy $image}}
+                <!--[if gte mso 9]></v:textbox></v:rect><![endif]-->
+            {{- end}}
+        </td>
+    </tr>
+</table>

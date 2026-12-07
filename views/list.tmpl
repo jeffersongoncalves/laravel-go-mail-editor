@@ -1,0 +1,30 @@
+{{- $ordered := is (.Get "type" "unordered") "ordered" -}}
+{{- $char := .Get "bullet_char" "•" -}}
+{{- $bulletColor := .Get "bullet_color" "#378ADD" -}}
+{{- $color := .Get "color" "#333333" -}}
+{{- $size := .Get "font_size" 14 -}}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+    <tr>
+        <td style="padding:12px 24px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;margin-left:{{e (.Get "indent" 0)}}px;">
+                {{- range $i, $item := list (.Get "items" nil)}}
+                    {{- $text := field $item "text" "" -}}
+                    {{- $link := field $item "link" "" -}}
+                    {{- if not (ismap $item)}}{{$text = $item}}{{$link = ""}}{{end}}
+                    <tr>
+                        <td width="24" valign="top" style="padding:4px 8px 4px 0;font-size:{{e $size}}px;line-height:1.6;vertical-align:top;">
+                            <span style="color:{{e $bulletColor}};font-weight:bold;">{{if $ordered}}{{inc $i}}.{{else}}{{e $char}}{{end}}</span>
+                        </td>
+                        <td valign="top" style="padding:4px 0;font-size:{{e $size}}px;line-height:1.6;color:{{e $color}};vertical-align:top;">
+                            {{- if truthy $link}}
+                                <a href="{{e $link}}" style="color:{{e $bulletColor}};text-decoration:underline;" target="_blank">{{e $text}}</a>
+                            {{- else}}
+                                {{e $text}}
+                            {{- end}}
+                        </td>
+                    </tr>
+                {{- end}}
+            </table>
+        </td>
+    </tr>
+</table>

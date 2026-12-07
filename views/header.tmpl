@@ -1,0 +1,32 @@
+{{- $align := .Get "align" "center" -}}
+{{- $logo := .Get "logo_src" "" -}}
+{{- $logoLink := .Get "logo_link" "" -}}
+{{- $web := .Get "web_link" "" -}}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;background-color:{{e (.Get "bg_color" "#ffffff")}};">
+    <tr>
+        <td style="padding:{{e (.Get "padding" "16px 24px")}};text-align:{{e $align}};" align="{{e $align}}">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+                <tr>
+                    <td style="text-align:{{e $align}};" align="{{e $align}}">
+                        {{- if truthy $logo}}
+                            {{- if truthy $logoLink}}
+                                <a href="{{e $logoLink}}" target="_blank" style="text-decoration:none;">
+                            {{- end}}
+                            <img src="{{e $logo}}" alt="{{e (.Get "logo_alt" "")}}" style="display:inline-block;max-height:{{e (.Get "logo_height" "50")}}px;width:auto;border:0;outline:none;text-decoration:none;" />
+                            {{- if truthy $logoLink}}
+                                </a>
+                            {{- end}}
+                        {{- end}}
+                    </td>
+                    {{- if truthy $web}}
+                        <td style="text-align:right;vertical-align:middle;" align="right">
+                            <a href="{{e $web}}" target="_blank" style="color:#666666;font-family:Arial,Helvetica,sans-serif;font-size:12px;text-decoration:underline;">
+                                View in browser
+                            </a>
+                        </td>
+                    {{- end}}
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>

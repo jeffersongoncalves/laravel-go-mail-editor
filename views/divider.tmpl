@@ -1,0 +1,14 @@
+{{- $width := .Get "width" "100%" -}}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+    <tr>
+        <td style="padding:{{e (.Get "padding" "16px 24px")}};">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="{{e $width}}" style="width:{{e $width}};" align="center">
+                <tr>
+                    <td style="border-top:{{e (.Get "thickness" "1")}}px {{e (.Get "style" "solid")}} {{e (.Get "color" "#E0E0E0")}};font-size:0;line-height:0;height:0;overflow:hidden;">
+                        &nbsp;
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>

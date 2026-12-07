@@ -1,0 +1,18 @@
+{{- $label := .Get "label" "Offer ends in" -}}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+    <tr>
+        <td style="text-align:center;padding:16px 24px;">
+            {{- if .X.url}}
+                <img src="{{e .X.url}}"
+                     alt="{{e $label}}"
+                     width="{{.X.width}}"
+                     height="{{.X.height}}"
+                     style="display:block;margin:0 auto;max-width:100%;height:auto;">
+            {{- else}}
+                <p style="font-family:Arial,sans-serif;font-size:14px;color:#999;text-align:center;margin:0;">
+                    {{e $label}}: {{e (.Get "expired_text" "Offer expired")}}
+                </p>
+            {{- end}}
+        </td>
+    </tr>
+</table>

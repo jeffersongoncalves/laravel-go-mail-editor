@@ -1,0 +1,44 @@
+{{- $quote := .Get "quote" "" -}}
+{{- $name := .Get "author_name" (.Get "author" "") -}}
+{{- $role := .Get "author_role" (.Get "role" "") -}}
+{{- $avatar := .Get "avatar_src" "" -}}
+{{- $color := .Get "text_color" "#555555" -}}
+{{- $font := .Get "font_family" "Arial, Helvetica, sans-serif" -}}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;background-color:{{e (.Get "bg_color" "#ffffff")}};">
+    <tr>
+        <td style="padding:{{e (.Get "padding" "16px 24px")}};">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
+                <tr>
+                    <td style="border-left:3px solid {{e (.Get "accent_color" "#185FA5")}};padding:16px 20px;">
+                        {{- if truthy $quote}}
+                            <p style="margin:0 0 16px 0;font-family:{{e $font}};font-size:16px;line-height:1.6;color:{{e $color}};font-style:italic;">
+                                &ldquo;{{s $quote}}&rdquo;
+                            </p>
+                        {{- end}}
+                        <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                                {{- if truthy $avatar}}
+                                    <td style="vertical-align:middle;padding-right:12px;" valign="middle">
+                                        <img src="{{e $avatar}}" alt="{{e $name}}" width="40" height="40" style="display:block;width:40px;height:40px;border-radius:20px;border:0;outline:none;" />
+                                    </td>
+                                {{- end}}
+                                <td style="vertical-align:middle;" valign="middle">
+                                    {{- if truthy $name}}
+                                        <p style="margin:0;font-family:{{e $font}};font-size:14px;font-weight:bold;color:{{e (.Get "name_color" "#333333")}};line-height:1.4;">
+                                            {{e $name}}
+                                        </p>
+                                    {{- end}}
+                                    {{- if truthy $role}}
+                                        <p style="margin:0;font-family:{{e $font}};font-size:13px;color:{{e $color}};line-height:1.4;">
+                                            {{e $role}}
+                                        </p>
+                                    {{- end}}
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
