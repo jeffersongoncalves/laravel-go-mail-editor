@@ -2,6 +2,10 @@
 
 # Laravel Go Mail Editor
 
+[![Release](https://img.shields.io/github/v/release/jeffersongoncalves/laravel-go-mail-editor?style=flat-square)](https://github.com/jeffersongoncalves/laravel-go-mail-editor/releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/jeffersongoncalves/laravel-go-mail-editor/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/jeffersongoncalves/laravel-go-mail-editor/actions/workflows/tests.yml)
+[![License](https://img.shields.io/github/license/jeffersongoncalves/laravel-go-mail-editor?style=flat-square)](LICENSE.md)
+
 Block-based email templates for [Laravel for Go](https://go.laravel.com): a template is a list of blocks (heading, paragraph, button, hero, columns, product card, coupon, countdown...) stored as JSON and rendered into bulletproof email HTML (Outlook VML buttons, dark mode, mobile media queries) plus a plain-text version. Blocks take `{{variables}}`, `{{name|fallback}}`, `{{#if}}...{{#else}}...{{/if}}` and `{{#each}}` loops. Around it: a draft → review → approved workflow with edit locks, versions, activity log, A/B variants, themes and brand kits, JSON import/export, quality, spam-score, accessibility and link checks, the preview and countdown-image routes and two commands.
 
 Go port of [jeffersongoncalves/laravel-mail-editor](https://github.com/jeffersongoncalves/laravel-mail-editor).
